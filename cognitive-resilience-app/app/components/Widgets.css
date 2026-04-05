@@ -31,17 +31,19 @@
 
 /* Journal Widget */
 .journal-widget {
-    background: white;
+    background: var(--card-gradient);
     border-radius: 16px;
     padding: 1.5rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-color);
 }
 .journal-textarea {
     width: 100%;
     min-height: 100px;
     padding: 1rem;
     border-radius: 12px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
     resize: none;
     font-family: inherit;
     font-size: 0.95rem;
@@ -54,8 +56,9 @@
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
 }
 .reframe-card {
-    background: #f0fdf4;
-    border-left: 4px solid #10b981;
+    background: var(--secondary-light);
+    border-left: 4px solid var(--secondary-color);
+    color: var(--text-primary);
     padding: 1.25rem;
     border-radius: 8px;
     margin-top: 1rem;

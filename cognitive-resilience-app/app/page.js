@@ -17,6 +17,7 @@ export default function Page() {
   const [user, setUser] = useState(null);
   const [activeSection, setActiveSection] = useState('home-section');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
     // Check active session on mount
@@ -33,6 +34,19 @@ export default function Page() {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.documentElement.setAttribute('data-theme', newTheme);
+  };
 
   const handleNavigate = (sectionId) => {
     setActiveSection(sectionId);
@@ -57,7 +71,7 @@ export default function Page() {
       />
       
       <main className="main-content">
-        <Header toggleSidebar={toggleSidebar} user={user} />
+        <Header toggleSidebar={toggleSidebar} user={user} theme={theme} toggleTheme={toggleTheme} />
         
         <div className="sections-container">
           {activeSection === 'home-section' && (

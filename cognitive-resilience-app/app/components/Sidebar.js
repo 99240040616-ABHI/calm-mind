@@ -4,7 +4,6 @@ export default function Sidebar({ activeSection, onNavigate, sidebarOpen }) {
     { id: 'dashboard-section', icon: 'fa-chart-line', label: 'Dashboard' },
     { id: 'strategies-section', icon: 'fa-lightbulb', label: 'Strategies' },
     { id: 'techniques-section', icon: 'fa-spa', label: 'Techniques' },
-    { id: 'about-section', icon: 'fa-users', label: 'About Team 8' },
     { id: 'profile-section', icon: 'fa-user-circle', label: 'Student Profile' },
   ];
 
